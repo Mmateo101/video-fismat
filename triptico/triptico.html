@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Tríptico · Sismo o ruido</title>
+<style>
+@font-face { font-family: "Fraunces"; font-weight: 600; src: url("fonts/fraunces-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Fraunces"; font-weight: 700; src: url("fonts/fraunces-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Fraunces"; font-weight: 400; font-style: italic; src: url("fonts/fraunces-latin-400-italic.woff2") format("woff2"); }
+@font-face { font-family: "Nunito"; font-weight: 400; src: url("fonts/nunito-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Nunito"; font-weight: 700; src: url("fonts/nunito-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Nunito"; font-weight: 800; src: url("fonts/nunito-latin-800-normal.woff2") format("woff2"); }
+@page { size: 11in 8.5in; margin: 0; }
+:root { --tinta: #1D2440; --tinta2: #4A5170; --sismo: #E4572E; --ruido: #2E86AB; --sol: #F6AE2D; --sol2: #FFD27A; --morado: #7B5EA7; --verde: #3BB273; --cielo: #CFE8F3; --crema: #FBF6EC; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { font: 400 8.6pt/1.36 "Nunito", sans-serif; color: var(--tinta); }
+.hoja { width: 11in; height: 8.5in; display: grid; grid-template-columns: repeat(3, 1fr); page-break-after: always; overflow: hidden; }
+.panel { position: relative; padding: 0.32in 0.3in 0.28in; overflow: hidden; display: flex; flex-direction: column; gap: 0.09in; }
+h1, h2, h3 { font-family: "Fraunces", serif; margin: 0; line-height: 1.05; }
+h2 { font-size: 16pt; display: flex; align-items: center; gap: 0.07in; }
+h3 { font-size: 11pt; }
+p { margin: 0; }
+img { width: 100%; display: block; border-radius: 0.05in; }
+.cap { font-size: 7pt; color: var(--tinta2); }
+.eq { font-family: "Fraunces", serif; font-size: 10pt; text-align: center; background: var(--crema); border-radius: 0.07in; padding: 0.05in 0.06in; }
+.eq i { font-style: italic; }
+.num { display: inline-grid; place-items: center; width: 0.24in; height: 0.24in; border-radius: 50%; color: #fff; font: 800 10pt "Nunito"; flex: none; }
+.caja { border-radius: 0.1in; padding: 0.09in 0.11in; }
+.cifras { display: grid; grid-template-columns: 1fr 1fr; gap: 0.06in; }
+.cifra { border-radius: 0.09in; padding: 0.07in 0.09in; color: #fff; }
+.cifra b { display: block; font: 700 17pt/1 "Fraunces"; }
+.cifra span { font-weight: 700; font-size: 7pt; opacity: .95; }
+.lista { margin: 0; padding-left: 0.16in; }
+.lista li { margin-bottom: 0.03in; }
+.chip { display: inline-block; border-radius: 1in; padding: 0.02in 0.08in; font-weight: 800; font-size: 7.4pt; color: #fff; }
+.pasos { display: grid; gap: 0.05in; }
+.paso { display: grid; grid-template-columns: 0.3in 1fr; gap: 0.06in; align-items: center; background: #fff; border-radius: 0.08in; padding: 0.05in 0.07in; }
+.paso svg { width: 0.3in; height: 0.3in; }
+/* portada */
+.portada { background: var(--tinta); color: #fff; justify-content: space-between; }
+.portada h1 { font-size: 24pt; }
+.portada h1 span { color: var(--sol); }
+.portada .sub { font-size: 9.5pt; color: #DDE3F2; }
+.marca { font: 700 15pt "Fraunces"; }
+.marca .s { color: var(--sismo); } .marca .r { color: #5BB5D9; } .marca i { font-weight: 600; }
+.qr svg { width: 1.1in; height: 1.1in; background: #fff; padding: 0.06in; border-radius: 0.1in; display: block; }
+.fondo-cielo { background: var(--cielo); }
+.fondo-crema { background: var(--crema); }
+.fondo-sol { background: #FDE7C2; }
+.linea { height: 0.04in; background: linear-gradient(90deg, var(--ruido) 0 33%, var(--sol) 33% 66%, var(--sismo) 66%); border-radius: 1in; }
+.preg { font-family: "Fraunces", serif; font-style: italic; font-size: 10.5pt; border-left: 0.05in solid var(--sismo); padding-left: 0.08in; }
+.glos { display: grid; grid-template-columns: 1fr 1fr; gap: 0.06in; }
+.glos div { background: #fff; border-radius: 0.08in; padding: 0.06in 0.08in; }
+.glos b { display: block; font: 700 10pt "Fraunces"; }
+.glos span { font-size: 7.6pt; color: var(--tinta2); }
+.dos { display: grid; grid-template-columns: 1fr 1fr; gap: 0.05in; }
+</style>
+</head>
+<body>
+
+<!-- ===================== CARA EXTERIOR ===================== -->
+<section class="hoja">
+  <!-- solapa interior (se ve al abrir la portada) -->
+  <div class="panel fondo-sol">
+    <h2>Pruébalo</h2>
+    <p>Elige un sismo en el mapa, sepáralo con un botón, mira sus frecuencias y escúchalo acelerado 400 veces.</p>
+    <img src="img/web_portada.png" alt="Mapa del prototipo">
+    <img src="img/web_ficha.png" alt="Señal separada en el prototipo">
+    <img src="img/web_frecuencias.png" alt="Frecuencias en el prototipo">
+    <div style="display:flex;gap:0.12in;align-items:center;margin-top:auto">
+      <div class="qr"><svg id="qr1" viewBox="0 0 31 31" shape-rendering="crispEdges"></svg></div>
+      <div><b style="font:700 11pt Fraunces">sismo-o-ruido.vercel.app</b><br><span class="cap">Gratis, sin registro y sin inteligencia artificial. Funciona en celular. Incluye el video y el reporte completo.</span></div>
+    </div>
+  </div>
+
+  <!-- contraportada -->
+  <div class="panel fondo-crema">
+    <h2>El equipo</h2>
+    <p><b>Mateo Rodolfo Flores Torres</b> · A01783438<br><b>Víctor Manuel Sánchez Chávez</b> · A01287522<br><b>Sofía Martínez Alanis</b> · A01724528</p>
+    <p class="cap">Profesional · Análisis de Métodos Matemáticos para la Física · Profesor Dr. Luis Miguel Méndez Díaz · Tecnológico de Monterrey, Campus Monterrey</p>
+    <div class="linea"></div>
+    <h3>Impacto</h3>
+    <ul class="lista">
+      <li><b>ODS 11.</b> Alertas más confiables para ciudades y comunidades.</li>
+      <li><b>ODS 9.</b> Innovación matemática barata para la infraestructura de monitoreo.</li>
+      <li><b>ODS 10.</b> Un filtro ligero lleva mejor detección a estaciones rurales con poco cómputo.</li>
+    </ul>
+    <h3>Una alerta solo sirve si llega a todos</h3>
+    <p>Los usuarios de una alerta son muy distintos. Por eso el prototipo usa poco texto, imágenes y sonido, y el método es abierto para que más personas lo entiendan y confíen en él.</p>
+    <div class="linea"></div>
+    <h3>Palabras clave</h3>
+    <div class="glos">
+      <div><b style="color:var(--ruido)">Onda P</b><span>La primera en llegar. Es rápida y avisa.</span></div>
+      <div><b style="color:var(--sismo)">Onda S</b><span>Llega después y es la que más sacude.</span></div>
+      <div><b style="color:var(--morado)">Frecuencia</b><span>Cuántas veces vibra la onda en un segundo.</span></div>
+      <div><b style="color:var(--sol)">Espectro</b><span>Cuánta energía hay en cada frecuencia.</span></div>
+      <div><b style="color:var(--verde)">Microsismo</b><span>Vibración del suelo causada por las olas del mar.</span></div>
+      <div><b style="color:var(--tinta)">dB</b><span>Escala de cuánto destaca la señal sobre el ruido.</span></div>
+    </div>
+    <div class="linea"></div>
+    <h3>Datos y referencias</h3>
+    <p class="cap">Catálogo del USGS (ComCat) · EarthScope · estación G.UNM (GEOSCOPE) en Ciudad Universitaria · Boll (1979), Berouti et al. (1979), Mousavi y Langston (2016), Peterson (1993), Longuet-Higgins (1950), Zhu et al. (2019). Código en github.com/Mmateo101/video-fismat</p>
+    <div class="marca" style="margin-top:auto"><span class="s">Sismo</span> <i>o</i> <span class="r" style="color:var(--ruido)">ruido</span></div>
+  </div>
+
+  <!-- portada -->
+  <div class="panel portada">
+    <div>
+      <div style="font:800 7.5pt Nunito;letter-spacing:.18em;color:var(--sol);text-transform:uppercase">Expo Ingenierías 2026 · Investigación</div>
+    </div>
+    <svg viewBox="-300 -300 600 600" style="width:100%;height:auto;margin:0 auto">
+      <g id="mandala"></g>
+      <circle r="132" fill="#FBF6EC"/>
+      <path d="M-110,10 h40 l15,-40 18,80 18,-110 18,96 15,-26 h56" fill="none" stroke="#E4572E" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M-110,10 h40" fill="none" stroke="#2E86AB" stroke-width="9" stroke-linecap="round"/>
+    </svg>
+    <div>
+      <h1>¿<span style="color:var(--sismo)">Sismo</span> o <span style="color:#5BB5D9">ruido</span>?</h1>
+      <div style="height:0.06in"></div>
+      <h3 style="font-size:12pt;color:#fff">Análisis espectral de Fourier para alertas de señales sísmicas inclusivas</h3>
+      <div style="height:0.08in"></div>
+      <p class="sub">Separamos la onda de un sismo del ruido del mar, el viento y la ciudad con matemáticas de Fourier. Primero en un experimento controlado y después en 20 sismos reales de México.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CARA INTERIOR ===================== -->
+<section class="hoja">
+  <!-- 1 · problema y enfoque -->
+  <div class="panel fondo-crema">
+    <h2>El problema</h2>
+    <p>Una estación sísmica mide la suma del sismo y del ruido. Si la alerta confunde ruido con sismo, da una <b>falsa alarma</b>. Si el ruido tapa la onda P, el <b>aviso llega tarde</b>. Cerca del epicentro el aviso ya es de pocos segundos.</p>
+    <div class="eq"><i>x</i>(<i>t</i>) = <i>s</i>(<i>t</i>) + <i>r</i>(<i>t</i>) &nbsp;·&nbsp; registro = sismo + ruido</div>
+    <div class="preg">¿Cuánto del registro es sismo y cuánto ruido, y cuánto mejora la señal si el ruido se resta en cada frecuencia?</div>
+    <h3>La idea</h3>
+    <p>Fourier separa una señal en ondas simples, como un prisma separa la luz en colores. Cada frecuencia se puede medir, comparar y filtrar.</p>
+    <div class="pasos">
+      <div class="paso"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#CFE8F3"/><path d="M5 20q4-7 8 0t8 0 8 0 8 0" fill="none" stroke="#2E86AB" stroke-width="3" stroke-linecap="round"/></svg><span><b>Escuchar el silencio.</b> Antes de la onda P solo hay ruido. Ahí se aprende su huella.</span></div>
+      <div class="paso"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#FDE7C2"/><rect x="8" y="22" width="5" height="10" rx="1.5" fill="#2E86AB"/><rect x="15" y="14" width="5" height="18" rx="1.5" fill="#E4572E"/><rect x="22" y="9" width="5" height="23" rx="1.5" fill="#E4572E"/><rect x="29" y="18" width="5" height="14" rx="1.5" fill="#F6AE2D"/></svg><span><b>Descomponer con Fourier.</b> Cada instante se parte en frecuencias.</span></div>
+      <div class="paso"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#F9D3C8"/><path d="M6 21l5-9 5 15 5-20 5 24 5-17 4 7" fill="none" stroke="#E4572E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Restar el ruido.</b> Lo que queda es el sismo.</span></div>
+    </div>
+    <h3>Enfoque en dos etapas</h3>
+    <img src="img/enfoque.png" alt="Enfoque del proyecto">
+    <div class="caja" style="background:var(--tinta);color:#fff;margin-top:auto">
+      <h3 style="color:var(--sol)">Hipótesis</h3>
+      <p>Si aprendemos la huella del ruido antes de la onda P y la restamos en cada frecuencia, el sismo destaca más en todos los registros reales.</p>
+    </div>
+    <div class="caja" style="background:#fff">
+      <h3 style="color:var(--ruido)">Por qué importa</h3>
+      <p>Cada segundo ganado en una alerta da tiempo para salir, detener un elevador o cerrar una válvula. Un filtro claro y barato puede llegar a más estaciones.</p>
+    </div>
+  </div>
+
+  <!-- 2 · etapa 1 -->
+  <div class="panel fondo-cielo">
+    <h2><span class="num" style="background:var(--ruido)">1</span>Experimento controlado</h2>
+    <p>Dos registros simplificados del USGS, uno cada 0.4 s. El sensor (21 datos) registra un sismo y el ambiental (16 datos) solo ruido.</p>
+    <div class="eq"><i>x</i>(<i>t</i>) = <i>a</i><sub>0</sub> + Σ[<i>a<sub>n</sub></i> cos(<i>nω</i><sub>0</sub><i>t</i>) + <i>b<sub>n</sub></i> sin(<i>nω</i><sub>0</sub><i>t</i>)]</div>
+    <p>La <b>serie de Fourier</b> muestra que un solo armónico de <b>4.2 s</b> explica el <b>94.8 %</b> de la señal. Una <b>regresión trigonométrica</b> mide su amplitud.</p>
+    <img src="img/ajuste.png" alt="Ajuste de una onda a cada registro">
+    <div class="cifras">
+      <div class="cifra" style="background:var(--sismo)"><b>×5.9</b><span>amplitud del sismo frente al ruido</span></div>
+      <div class="cifra" style="background:var(--morado)"><b>×35</b><span>energía, porque crece con A²</span></div>
+    </div>
+    <div class="eq"><i>R</i> = (<i>A<sub>x</sub></i>/<i>A<sub>r</sub></i>)² = 35 ± 5 &nbsp;·&nbsp; λ = <i>vT</i> ≈ 18 km</div>
+    <div class="caja" style="background:#fff">
+      <h3 style="color:var(--sismo)">El hallazgo</h3>
+      <p>Los dos registros tienen el mismo periodo de 4 s, que también es el ritmo de las olas del mar. <b>La frecuencia sola no basta.</b> Hace falta usar también el tiempo, y probarlo con datos reales.</p>
+    </div>
+    <img src="img/real_peterson.png" alt="Ruido real de CU">
+    <p class="cap">El ruido real de Ciudad Universitaria sí tiene un pico del mar (3 a 10 s) y mucho ruido urbano por debajo de 1 s.</p>
+  </div>
+
+  <!-- 3 · etapa 2 y resultados -->
+  <div class="panel" style="gap:0.075in">
+    <h2><span class="num" style="background:var(--sismo)">2</span>20 sismos reales</h2>
+    <p>Sismos de México de 1993 a 2026 (M ≥ 6.8), vistos desde Ciudad Universitaria. Usamos la <b>transformada de Fourier por ventanas</b> y restamos la huella del ruido en cada frecuencia.</p>
+    <div class="eq"><i>G</i> = √max(1 − β <i>P<sub>R</sub></i>/|<i>X</i>|², <i>g</i><sub>min</sub>²)</div>
+    <img src="img/real_registro.png" alt="Puebla-Morelos 2017 separado">
+    <p class="cap">Puebla-Morelos 2017, separado en sismo (rojo) y ruido (azul).</p>
+    <div class="dos"><img src="img/real_espectrograma.png" alt="Espectrograma antes y después"><img src="img/real_resumen.png" alt="SNR de los 20 sismos"></div>
+    <div class="cifras">
+      <div class="cifra" style="background:var(--sismo)"><b>+10.5 dB</b><span>señal 11 veces más clara en promedio</span></div>
+      <div class="cifra" style="background:var(--morado)"><b>20 / 20</b><span>sismos mejoraron</span></div>
+      <div class="cifra" style="background:var(--ruido)"><b>0.71→0.86</b><span>parecido con la onda real, con ruido tan fuerte como el sismo</span></div>
+      <div class="cifra" style="background:var(--tinta)"><b>0.996</b><span>correlación en la prueba sintética</span></div>
+    </div>
+    <h3>Conclusión</h3>
+    <p>La serie de Fourier mide cuánta más energía tiene el sismo. La transformada por ventanas lo separa del ruido en los 20 sismos reales. Es un método explicable, ligero y abierto.</p>
+  </div>
+</section>
+
+<script src="../video/js/qr.js"></script>
+<script>
+  // QR
+  const q = document.getElementById("qr1"), n = QR.length;
+  q.setAttribute("viewBox", `-1 -1 ${n + 2} ${n + 2}`);
+  QR.forEach((f, i) => f.forEach((v, j) => { if (v) { const r = document.createElementNS("http://www.w3.org/2000/svg", "rect"); r.setAttribute("x", j); r.setAttribute("y", i); r.setAttribute("width", 1.02); r.setAttribute("height", 1.02); r.setAttribute("fill", "#1D2440"); q.appendChild(r); } }));
+  // mandala de la portada (anillos dentados como en el video)
+  const dientes = (n, ri, re, rot = 0) => { let d = ""; for (let i = 0; i < n * 2; i++) { const r = i % 2 ? ri : re, a = rot + (i * Math.PI) / n; d += (i ? "L" : "M") + (r * Math.cos(a)).toFixed(1) + "," + (r * Math.sin(a)).toFixed(1); } return d + "Z"; };
+  const g = document.getElementById("mandala");
+  [[290, 255, 48, "#E4572E"], [248, 218, 40, "#F6AE2D"], [212, 186, 34, "#2E86AB"], [180, 158, 28, "#7B5EA7"], [154, 136, 24, "#3BB273"]].forEach(([re, ri, k, c], i) => {
+    const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    p.setAttribute("d", dientes(k, ri, re, i % 2 ? Math.PI / k : 0)); p.setAttribute("fill", c); g.appendChild(p);
+  });
+</script>
+</body>
+</html>
