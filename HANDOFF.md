@@ -42,3 +42,11 @@ Equipo: Mateo Rodolfo Flores Torres, Víctor Manuel Sánchez Chávez, Sofía Mar
 - Que el equipo grabe sus partes (guion) y montarlas en el video.
 - Subir a la plataforma de Expo lo de `expo/LEEME.md`.
 - Revisar que el doc de Claude Docs no quede público si no se quiere.
+
+## Presentación (1-dic-2026)
+- `video/presentacion.html`: el mismo motor y escenas del video, sin subtítulos, con 51 pausas (Espacio avanza, ← regresa, G muestra el paso).
+- Escenas propias en `video/js/escenas/pres.js` (portada, lo que construimos, enlaces con QR). Control en `video/js/presentacion.js` (pausas = fin de cada frase de `medios.js` + `AJUSTE` a mano).
+- QR en `video/js/qr_pres.js` (generado con `qrcode` de Python). Miniaturas en `video/assets/pres/`.
+- Publicar en Vercel: `python video/tools/publicar_pres.py` copia todo a `web/public/presentacion/` (cuadros de cameos a 480 px). Luego commit y push.
+- Revisar pausas: `node video/tools/pausas_pres.mjs <carpeta>` captura cada pausa.
+- Guion: `guion/Guion_Presentacion.md`.

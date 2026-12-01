@@ -12,7 +12,8 @@
 
   const N = {
     guia: qs.get("guia") === "1",
-    subs: qs.get("subs") !== "0",
+    pres: window.PRES === true,          // modo presentación (presentacion.html): avanza con Espacio
+    subs: qs.get("subs") !== "0" && window.PRES !== true,
     render: qs.get("render") === "1",
     limpio: qs.get("limpio") === "1",
     scenes: [], cameos: [], syncs: [], _cur: null,
@@ -91,7 +92,7 @@
         const grupo = clips.map((m) => {
           const st = { position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", visibility: "hidden" };
           // en el render se usan los cuadros ya extraídos (media/<src>/f0001.jpg…): cada captura muestra el cuadro exacto
-          const v = N.render ? h("img", { decoding: "sync", style: st }, hueco) : h("video", { preload: "auto", playsinline: "", src: `media/${m.src}.mp4`, style: st }, hueco);
+          const v = N.render || N.pres ? h("img", { decoding: "sync", style: st }, hueco) : h("video", { preload: "auto", playsinline: "", src: `media/${m.src}.mp4`, style: st }, hueco);
           if (!N.render) v.muted = true;
           return { v, m: Object.assign({ abs: cur.t0 + (cur.warp ? cur.warp(m.at || 0) : m.at || 0) }, m) };
         });
@@ -290,7 +291,7 @@
     G.escenas.slice(1).forEach((e) => h("i", { style: { left: (e.t0 / G.dur) * 100 + "%" } }, marks));
     document.getElementById("barra").addEventListener("click", (ev) => M.seek((ev.clientX / window.innerWidth) * G.dur, false));
     document.addEventListener("keydown", (e) => {
-      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.metaKey || e.ctrlKey || e.altKey || N.pres) return;
       const k = e.key;
       if (k === " ") { e.preventDefault(); M.paused() ? M.play() : M.pause(); }
       else if (k === "ArrowRight") M.seek(Math.min(G.dur, M.time() + (e.shiftKey ? 10 : 2)), false);
@@ -308,7 +309,7 @@
     guide(M.time());
     await syncAll(M.time());
     window.__ready = true;
-    if (!N.render && !m) M.play();
+    if (!N.render && !m && !N.pres) M.play();
   };
 
   window.N = N;
